@@ -1,3 +1,5 @@
+# Pull Request
+
 ## Description
 
 <!-- Provide a clear and concise description of your changes -->
@@ -21,8 +23,7 @@
 
 ### Files Added/Modified
 
-- 
-- 
+- (add files here)
 
 ### Customization Type
 
@@ -54,8 +55,8 @@ Closes #
 
 ### Test Configuration
 
-- **Claude Code Version**: 
-- **OS**: 
+- **Claude Code Version**: (version)
+- **OS**: (operating system)
 
 ## Screenshots (if appropriate)
 

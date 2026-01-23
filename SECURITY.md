@@ -87,6 +87,7 @@ Custom agents can request access to various Claude Code tools and capabilities. 
 ### Skill Execution
 
 Skills can execute code generation. Always review generated code before:
+
 - Committing it to your repository
 - Running terminal commands
 - Deploying to production
@@ -94,6 +95,7 @@ Skills can execute code generation. Always review generated code before:
 ### Third-Party Integrations
 
 If you integrate this blueprint with third-party tools or services:
+
 - Review their security policies
 - Understand data sharing implications
 - Keep credentials secure
@@ -121,6 +123,7 @@ Security updates are released as:
 - **Minor releases** for other security improvements
 
 Subscribe to repository releases to stay informed:
+
 - Watch the repository
 - Enable notifications for releases
 - Star the repo for visibility

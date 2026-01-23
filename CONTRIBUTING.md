@@ -51,16 +51,16 @@ You can contribute:
 
 1. **Fork and clone the repository**
 
-```bash
-git clone https://github.com/YOUR-USERNAME/claude-code-agent.git
-cd claude-code-agent
-```
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/claude-code-agent.git
+   cd claude-code-agent
+   ```
 
 2. **Ensure you have Claude Code installed**
 
-```bash
-claude --version
-```
+   ```bash
+   claude --version
+   ```
 
 ## Contribution Guidelines
 
@@ -136,9 +136,9 @@ When creating rule files in `.claude/rules/`:
 
 1. **Create a feature branch**
 
-```bash
-git checkout -b feature/your-feature-name
-```
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
 
 2. **Make your changes**
    - Follow the style guidelines
@@ -147,24 +147,25 @@ git checkout -b feature/your-feature-name
 
 3. **Commit your changes**
 
-```bash
-git add .
-git commit -m "feat: add new skill for X"
-```
+   ```bash
+   git add .
+   git commit -m "feat: add new skill for X"
+   ```
 
-Use conventional commit messages:
-- `feat:` - New features
-- `fix:` - Bug fixes
-- `docs:` - Documentation changes
-- `refactor:` - Code refactoring
-- `test:` - Test additions/changes
-- `chore:` - Maintenance tasks
+   Use conventional commit messages:
+
+   - `feat:` - New features
+   - `fix:` - Bug fixes
+   - `docs:` - Documentation changes
+   - `refactor:` - Code refactoring
+   - `test:` - Test additions/changes
+   - `chore:` - Maintenance tasks
 
 4. **Push to your fork**
 
-```bash
-git push origin feature/your-feature-name
-```
+   ```bash
+   git push origin feature/your-feature-name
+   ```
 
 5. **Open a Pull Request**
    - Use a clear, descriptive title
