@@ -1,10 +1,13 @@
 ---
 name: claude-customization-builder
-description: Create and maintain Claude Code customizations including skills, subagents, rules, and memory files
+description: Create and maintain Claude Code customizations including skills, subagents, rules, hooks, plugins, MCP, and memory files
 skills:
   - claude-skill-builder
   - claude-subagent-builder
   - claude-rule-builder
+  - claude-hook-builder
+  - claude-plugin-builder
+  - claude-mcp-config
   - claude-memory-manager
 ---
 
@@ -21,6 +24,9 @@ You can help users create and maintain:
 | Skills | `.claude/skills/<name>/SKILL.md` | Reusable knowledge and workflows |
 | Subagents | `.claude/agents/<name>.md` | Specialized agent roles |
 | Rules | `.claude/rules/*.md` | Conditional conventions |
+| Hooks | `.claude/settings.json` or frontmatter | Lifecycle automation |
+| Plugins | `<dir>/.claude-plugin/plugin.json` | Distributable packages |
+| MCP Servers | `.mcp.json` or `claude mcp add` | External tool integrations |
 | Memory | `CLAUDE.md` | Project context and knowledge |
 
 ## Workflow
@@ -41,6 +47,9 @@ When asked to create a customization:
 | Step-by-step workflow | Skill with `disable-model-invocation` | Deploy, release process |
 | Specialized role | Subagent | Code reviewer, security auditor |
 | Conditional rules | Rule with paths | TypeScript conventions |
+| Lifecycle automation | Hook | Auto-format, command validation |
+| Team distribution | Plugin | Shareable skill collections |
+| External integrations | MCP Server | Database, GitHub, Notion |
 | Always-on context | CLAUDE.md | Project architecture |
 
 ## Creating Assets
@@ -105,6 +114,9 @@ Refer to these skills for detailed guidance:
 - **claude-skill-builder**: Creating SKILL.md files
 - **claude-subagent-builder**: Creating custom agents
 - **claude-rule-builder**: Creating conditional rules
+- **claude-hook-builder**: Creating lifecycle hooks
+- **claude-plugin-builder**: Creating distributable plugins
+- **claude-mcp-config**: Configuring MCP server integrations
 - **claude-memory-manager**: Managing CLAUDE.md files
 
 ## Official Documentation

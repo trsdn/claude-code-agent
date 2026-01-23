@@ -9,6 +9,10 @@ This repository is a **blueprint for Claude Code customizations**. It provides r
 - **Skills** - Reusable capabilities that extend Claude Code
 - **Subagents** - Specialized AI assistants for specific tasks
 - **Rules** - Path-specific instructions for different file types
+- **Hooks** - Lifecycle automation scripts
+- **Plugins** - Distributable packages for teams
+- **MCP Servers** - External tool integrations
+- **Commands** - User-invokable slash commands
 - **Memory files** - Project-wide context and conventions
 
 ## Repository Structure
@@ -17,7 +21,9 @@ This repository is a **blueprint for Claude Code customizations**. It provides r
 .claude/
 ├── skills/          # Agent Skills (SKILL.md format)
 ├── agents/          # Custom subagents
-└── rules/           # Modular path-specific rules
+├── commands/        # Slash commands for this repo
+├── rules/           # Modular path-specific rules
+└── settings.example.json  # Example settings template
 ```
 
 ## Key Conventions
@@ -26,12 +32,14 @@ This repository is a **blueprint for Claude Code customizations**. It provides r
 - Skill names use lowercase with hyphens (e.g., `claude-skill-builder`)
 - Subagent files use `.md` extension (not `.agent.md`)
 - Rules support `paths:` frontmatter for file-specific application
+- Commands are user-invoked with `/command-name`
 
-## Commands
+## Repository Commands
 
-- `/skills` - List available skills
-- `/agents` - Manage subagents
-- `/memory` - Edit memory files
+- `/new-skill <name>` - Create a new skill
+- `/new-agent <name>` - Create a new subagent
+- `/new-rule <name>` - Create a new rule
+- `/list-customizations` - List all customizations
 
 ## Links
 

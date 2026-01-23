@@ -1,6 +1,6 @@
 # Claude Code Agent
 
-> A blueprint repository for Claude Code customizations: skills, subagents, rules, and memory files.
+> A blueprint repository for Claude Code customizations: skills, subagents, rules, hooks, and memory files.
 
 This repository provides ready-to-use templates and examples for customizing [Claude Code](https://code.claude.com) - Anthropic's AI-powered coding assistant for the terminal and IDE.
 
@@ -14,19 +14,36 @@ Reusable capabilities that extend Claude Code's functionality. Skills follow the
 | `claude-skill-builder` | Create and maintain Agent Skills for Claude Code |
 | `claude-subagent-builder` | Create custom subagents with specific capabilities |
 | `claude-rule-builder` | Create modular rules for path-specific instructions |
+| `claude-hook-builder` | Create lifecycle hooks for automation |
+| `claude-plugin-builder` | Create distributable plugins for teams and marketplaces |
+| `claude-mcp-config` | Configure MCP server integrations |
 | `claude-memory-manager` | Organize and maintain CLAUDE.md memory files |
 
 ### Subagents (`.claude/agents/`)
+
 Specialized AI assistants for specific tasks with custom prompts, tool access, and permissions.
 
 | Agent | Description |
 |-------|-------------|
 | `claude-customization-builder` | Meta-agent for creating Claude Code customizations |
 
+### Commands (`.claude/commands/`)
+
+User-invokable slash commands for this repository.
+
+| Command | Description |
+|---------|-------------|
+| `/new-skill` | Create a new skill in this repository |
+| `/new-agent` | Create a new subagent in this repository |
+| `/new-rule` | Create a new rule in this repository |
+| `/list-customizations` | List all customizations in this repository |
+
 ### Rules (`.claude/rules/`)
+
 Modular, path-specific instructions that apply to specific file types or directories.
 
 ### Memory (`CLAUDE.md`)
+
 Project-level memory file with repository context and conventions.
 
 ## Quick Start
@@ -111,7 +128,7 @@ This repository follows the [Agent Skills open standard](https://agentskills.io/
 - ✅ OpenAI Codex
 - And many more...
 
-**Note:** While skills are cross-platform, subagents and rules use Claude Code-specific formats.
+**Note:** While skills are cross-platform, subagents, rules, hooks, and plugins use Claude Code-specific formats.
 
 ## Repository Structure
 
@@ -120,14 +137,23 @@ claude-code-agent/
 ├── .claude/
 │   ├── skills/                    # Agent Skills
 │   │   ├── claude-skill-builder/
-│   │   │   └── SKILL.md
 │   │   ├── claude-subagent-builder/
-│   │   │   └── SKILL.md
-│   │   └── ...
+│   │   ├── claude-rule-builder/
+│   │   ├── claude-hook-builder/
+│   │   ├── claude-plugin-builder/
+│   │   ├── claude-mcp-config/
+│   │   └── claude-memory-manager/
 │   ├── agents/                    # Custom Subagents
 │   │   └── claude-customization-builder.md
-│   └── rules/                     # Modular Rules
-│       └── code-style.md
+│   ├── commands/                  # Slash Commands
+│   │   ├── new-skill.md
+│   │   ├── new-agent.md
+│   │   ├── new-rule.md
+│   │   └── list-customizations.md
+│   ├── rules/                     # Modular Rules
+│   │   ├── skill-conventions.md
+│   │   └── agent-conventions.md
+│   └── settings.example.json      # Example settings
 ├── CLAUDE.md                      # Project memory
 ├── README.md
 └── ...
