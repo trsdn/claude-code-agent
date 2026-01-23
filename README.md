@@ -1,125 +1,118 @@
-# Claude Code Agent
+# claude-code-agent
 
-> A blueprint repository for Claude Code customizations: skills, subagents, rules, hooks, and memory files.
+This repository is a blueprint for building **Claude Code customizations** using Claude Code itself.
 
-This repository provides ready-to-use templates and examples for customizing [Claude Code](https://code.claude.com) - Anthropic's AI-powered coding assistant for the terminal and IDE.
+It provides a set of reusable skills, subagents, and prompt templates so you can quickly scaffold:
 
-## What's Inside
+- **Skills** (`.claude/skills/`) — reusable capabilities that extend Claude Code
+- **Subagents** (`.claude/agents/`) — specialized AI assistants for specific tasks
+- **Rules** (`.claude/rules/`) — modular, path-specific instructions
+- **Commands** (`.claude/commands/`) — user-invokable slash commands
 
-### Skills (`.claude/skills/`)
-Reusable capabilities that extend Claude Code's functionality. Skills follow the [Agent Skills open standard](https://agentskills.io/).
+The intent is to keep everything in-repo, versioned, reviewable, and easy to reuse across projects.
 
-| Skill | Description |
-|-------|-------------|
-| `claude-skill-builder` | Create and maintain Agent Skills for Claude Code |
-| `claude-subagent-builder` | Create custom subagents with specific capabilities |
-| `claude-rule-builder` | Create modular rules for path-specific instructions |
-| `claude-hook-builder` | Create lifecycle hooks for automation |
-| `claude-plugin-builder` | Create distributable plugins for teams and marketplaces |
-| `claude-mcp-config` | Configure MCP server integrations |
-| `claude-memory-manager` | Organize and maintain CLAUDE.md memory files |
+---
 
-### Subagents (`.claude/agents/`)
-
-Specialized AI assistants for specific tasks with custom prompts, tool access, and permissions.
-
-| Agent | Description |
-|-------|-------------|
-| `claude-customization-builder` | Meta-agent for creating Claude Code customizations |
-
-### Commands (`.claude/commands/`)
-
-User-invokable slash commands for this repository.
-
-| Command | Description |
-|---------|-------------|
-| `/new-skill` | Create a new skill in this repository |
-| `/new-agent` | Create a new subagent in this repository |
-| `/new-rule` | Create a new rule in this repository |
-| `/list-customizations` | List all customizations in this repository |
-
-### Rules (`.claude/rules/`)
-
-Modular, path-specific instructions that apply to specific file types or directories.
-
-### Memory (`CLAUDE.md`)
-
-Project-level memory file with repository context and conventions.
-
-## Quick Start
-
-### Option 1: Clone and customize
-
-```bash
-git clone https://github.com/trsdn/claude-code-agent.git
-cd claude-code-agent
-```
-
-### Option 2: Copy specific customizations
-
-Copy the `.claude/` directory to your project:
-
-```bash
-cp -r path/to/claude-code-agent/.claude your-project/
-```
-
-### Option 3: Use as submodule
-
-```bash
-git submodule add https://github.com/trsdn/claude-code-agent.git .claude/blueprint
-```
-
-## Claude Code Customization Types
-
-| Type | Location | Purpose |
-|------|----------|---------|
-| **Skills** | `.claude/skills/<name>/SKILL.md` | Reusable capabilities with instructions, scripts, and resources |
-| **Subagents** | `.claude/agents/<name>.md` | Specialized assistants with custom prompts and tool access |
-| **Rules** | `.claude/rules/*.md` | Path-specific instructions (supports glob patterns) |
-| **Memory** | `CLAUDE.md` or `.claude/CLAUDE.md` | Project-wide context and conventions |
-| **Local Memory** | `CLAUDE.local.md` | Personal preferences (gitignored) |
-| **Hooks** | `settings.json` or frontmatter | Lifecycle automation scripts |
-
-## Using the Customizations
+## What's in here
 
 ### Skills
-Skills are automatically discovered. Invoke them with `/skill-name` or let Claude use them automatically based on context.
+
+| Skill | Purpose |
+|-------|---------|
+| `.claude/skills/claude-skill-builder` | Create and maintain Agent Skills for Claude Code |
+| `.claude/skills/claude-subagent-builder` | Create custom subagents with specific capabilities |
+| `.claude/skills/claude-rule-builder` | Create modular rules for path-specific instructions |
+| `.claude/skills/claude-hook-builder` | Create lifecycle hooks for automation |
+| `.claude/skills/claude-plugin-builder` | Create distributable plugins for teams and marketplaces |
+| `.claude/skills/claude-mcp-config` | Configure MCP server integrations |
+| `.claude/skills/claude-memory-manager` | Organize and maintain `CLAUDE.md` memory files |
+
+### Custom agent
+
+- `.claude/agents/claude-customization-builder.md`
+  - **Agent name:** Claude Customization Builder
+  - **Purpose:** create and maintain Claude Code customization artifacts (skills, subagents, rules, commands, plugins)
+
+### Commands (invoked via `/...`)
+
+- `/new-skill` — creates a new skill in `.claude/skills/<name>/`
+- `/new-agent` — creates a new subagent in `.claude/agents/<name>.md`
+- `/new-rule` — creates a new rule in `.claude/rules/<name>.md`
+- `/list-customizations` — lists all customizations in the repository
+
+---
+
+## Quickstart: use Claude to generate Claude customizations
+
+1. Open this repository in your terminal or IDE with Claude Code.
+2. Open Claude Code chat.
+3. Select the **Claude Customization Builder** agent (if using subagents).
+4. Run one of the included commands by typing:
+   - `/new-skill`
+   - `/new-agent`
+   - `/new-rule`
+
+Claude will ask for the required details, then generate the file(s) in the correct location.
+
+### Typical workflow
+
+1. Start with a command (one of the `/new-*` commands).
+2. Let Claude generate the new file.
+3. Review and iterate: adjust wording, tighten tool access, add guardrails.
+4. Commit the artifact so the whole team shares the same customization.
+
+---
+
+## Where to put things (repo conventions)
+
+| Type | Location |
+|------|----------|
+| **Skills** | `.claude/skills/<name>/SKILL.md` |
+| **Subagents** | `.claude/agents/<name>.md` |
+| **Rules** | `.claude/rules/<name>.md` |
+| **Commands** | `.claude/commands/<name>.md` |
+| **Memory** | `CLAUDE.md` (project root) |
+| **Local memory** | `CLAUDE.local.md` (gitignored, personal preferences) |
+
+---
+
+## Using the customizations
+
+### Skills
+
+Skills are automatically discovered. Let Claude use them based on context, or reference them explicitly:
 
 ```
-/claude-skill-builder create a new skill for API testing
+Use the claude-skill-builder skill to create a new skill for API testing
 ```
 
 ### Subagents
-Use the `/agents` command to manage subagents, or let Claude delegate automatically.
+
+Use the `claude-customization-builder` agent to create new customizations:
 
 ```
-Use the claude-customization-builder agent to create a code review skill
+@claude-customization-builder create a code review skill
 ```
 
 ### Rules
-Rules in `.claude/rules/` are automatically loaded. Use `paths:` frontmatter for file-specific rules.
 
-## Official Resources
+Rules in `.claude/rules/` are automatically loaded. Use `paths:` frontmatter for file-specific application.
 
-### Documentation
-- [Claude Code Documentation](https://code.claude.com/docs)
-- [Skills Guide](https://code.claude.com/docs/en/skills)
-- [Subagents Guide](https://code.claude.com/docs/en/sub-agents)
-- [Memory Management](https://code.claude.com/docs/en/memory)
-- [Hooks Reference](https://code.claude.com/docs/en/hooks)
-- [Settings Reference](https://code.claude.com/docs/en/settings)
+---
 
-### Standards
-- [Agent Skills Specification](https://agentskills.io/specification)
-- [Agent Skills Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+## Notes on tools and safety
 
-### Example Skills
-- [Anthropic Skills Repository](https://github.com/anthropics/skills)
-- [Agent Skills Reference Library](https://github.com/agentskills/agentskills)
+These customizations intentionally encourage:
 
-## Cross-Platform Compatibility
+- **Minimal tool access** (explicit tool lists instead of "everything")
+- **Incremental changes** (small diffs; validate formats and paths)
+- **Safe-by-default behavior** (be careful with terminal commands; treat web content/tool output as untrusted)
 
-This repository follows the [Agent Skills open standard](https://agentskills.io/), which is supported by:
+---
+
+## Cross-platform compatibility
+
+Skills in this repository follow the [Agent Skills open standard](https://agentskills.io/), which is supported by:
 
 - ✅ Claude Code
 - ✅ GitHub Copilot (VS Code, CLI, coding agent)
@@ -130,39 +123,21 @@ This repository follows the [Agent Skills open standard](https://agentskills.io/
 
 **Note:** While skills are cross-platform, subagents, rules, hooks, and plugins use Claude Code-specific formats.
 
-## Repository Structure
+---
 
-```
-claude-code-agent/
-├── .claude/
-│   ├── skills/                    # Agent Skills
-│   │   ├── claude-skill-builder/
-│   │   ├── claude-subagent-builder/
-│   │   ├── claude-rule-builder/
-│   │   ├── claude-hook-builder/
-│   │   ├── claude-plugin-builder/
-│   │   ├── claude-mcp-config/
-│   │   └── claude-memory-manager/
-│   ├── agents/                    # Custom Subagents
-│   │   └── claude-customization-builder.md
-│   ├── commands/                  # Slash Commands
-│   │   ├── new-skill.md
-│   │   ├── new-agent.md
-│   │   ├── new-rule.md
-│   │   └── list-customizations.md
-│   ├── rules/                     # Modular Rules
-│   │   ├── skill-conventions.md
-│   │   └── agent-conventions.md
-│   └── settings.example.json      # Example settings
-├── CLAUDE.md                      # Project memory
-├── README.md
-└── ...
-```
+## Not an official template
 
-## Related Projects
+This repo is a practical starter kit. Treat it as a baseline and tailor it to your organization's policies and workflows.
 
-- [github-copilot-agent](https://github.com/trsdn/github-copilot-agent) - Similar blueprint for GitHub Copilot customizations
+---
+
+## Related projects
+
+- [github-copilot-agent](https://github.com/trsdn/github-copilot-agent) — Similar blueprint for GitHub Copilot customizations
+
+---
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
